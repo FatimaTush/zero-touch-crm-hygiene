@@ -107,7 +107,7 @@ The four custom properties (booth_specs, business_model_category, event_name, ev
 - The full Name field maps into HubSpot's first name property. Nothing maps to last name.
 - Contacts match on exact email only. Near-duplicates with a different spelling or a second address are not caught.
 - Reconciliation Status returns OK for an incomplete record younger than 24 hours. PENDING would describe it more accurately.
-- The trigger filter checks for CLEAN but not for Synced to CRM. Because Last Modifed tracks all editable fields, the write-back counts as an edit, so a synced record can be picked up again on a later run. The email match stops this from creating duplicate contacts.
+- The trigger filter checks for CLEAN but not for Synced to CRM, so a synced record that is edited again is sent to HubSpot again. The email match updates the existing contact and does not create a duplicate. In the recorded run history, idle runs used one operation each and transferred no data, so the write-back itself did not cause reprocessing.
 - Monitoring is pull-based. Someone has to open the Reconciliation Queue to see the flags.
 - There is one intake source.
 
